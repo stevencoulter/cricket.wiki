@@ -1,6 +1,6 @@
 There are four primary classes that make up a Cricket application:
 
-##### Application
+**Application**<br/>
 Provides global configuration
 
 Module
