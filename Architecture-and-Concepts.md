@@ -54,8 +54,7 @@ A page or component can request a file system path, or Url to a specific static 
 
 Creative use of the resource search path allows you do share resources at the page level using a common base page class.   This also allows resource overriding by subclassing a component and then placing a different version of the resource within the subclasses resource folder. 
 
-
-entry points
+### Entry Point and URL Dispatching
 
 auto include
 
