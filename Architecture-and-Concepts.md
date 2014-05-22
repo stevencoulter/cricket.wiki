@@ -59,7 +59,8 @@ Unlike most PHP applications, cricket applications have a single fixed entry poi
 
 > Here is an example.  Please note that its common in Cricket to use something like mod_rewrite to hide the PHP extension from the user.   For clarity I will show the .php here.
 
-> http://www.mysite.com/page.php/home     (http://www.mysite.com/app/page/home with mod_rewrite)
+> http://www.mysite.com/page.php/home
+This url would map to the 
 
 
 
