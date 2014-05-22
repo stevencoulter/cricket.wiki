@@ -1,3 +1,5 @@
+TODO:  Add illustrations where needed
+
 The information below is not meant to be exhaustive documentation on each of these topics.  Please consult the other pages in this WIKI for more details
 
 ### Classes
@@ -36,11 +38,19 @@ Pages also have other storage options, such as STATELESS (never save the page), 
 
 While Cricket does not use the PHP $_SESSION for storage, it does start the start the session (except for STATELESS pages), using cookie settings that you can define in your application.   We are planning the remove this session dependency in the future, although your app is free to continue to start the session if needed.
 
-### Templates and Static Resources
+### Templates
 Rather than introduce something new to learn, Cricket uses PHP itself for the its template language (although we may introduce pluggable template systems in Future versions.)
 
 Templates are standard PHP files that receive the data to render from its owning Page or Component instance.  In addition to receiving the data to render, templates also receive a $cricket proxy object that provides utilities and access methods for common template tasks.  For example, its important that templates never construct their own internal Urls.  You would ask the $cricket object to create urls to other pages, static resources (images, js, css), and to create urls to invoke action methods (ajax) on the page and component instances.
 
+Although a template file is never served directly to a user in the same way that an image, or css file might be, it is considered a static resource within Cricket.   
+
+### Static Resources
+All static resources are located by Cricket using a well defined search path that encourages encapsulation of the component or page.
+
+Page or Component class in in cricket may have a folder with the same name as the class.  For example, if you have a page class named PageUsers that lives in a class file called PageUsers.php, you could have a folder called PageUsers which would be it's Resource Folder.   Its very important to know that the resource folder is located using the name of the File that contains the class, not the class name itself.  This allows private components that live within a page's class file to share the page classes Resource Folder.
+
+A page or component can request a file system path, or Url to a specific static resource (or template).  Cricket searches for that resource starting with the Resource Folder of the current class.   If it does not find the resource, it repeats the process for all parent class in the inheritance hierarchy.  If it still doesn't find the resource and the object is a component, it then repeats the search process using the Page inheritance hierarchy.   This allows resource sharing between components by placing resources at the page level.   This also allows resource overriding by subclassing a component and then placing a different version of the resource within the subclasses resource folder.   [As I write this, I realize that it would be useful to include all containing components on the search path, as well as the module class]
 
 
 
