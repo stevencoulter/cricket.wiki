@@ -13,7 +13,7 @@ A page class represents a web page that can be addressed uniquely with a specifi
 **Component**<br/>
 A component is an object that is a child of a page, or another component. A component (or page) indicates where its child components should render within its own template, but is otherwise insulated from the rendering and behavior its its children.
 
-## Content rendering and Separation of Concerns
+## Content Rendering and MVC
 Cricket follows a typical lightweight MVC pattern.  Pages and Component classes (the Controllers), prepare the data to be rendered (the Model), and hand it off to its template (The View).   There is typically a one-to-one mapping between the a Page/Component and its template, but a Page/Component could have zero or more templates and can dynamically choose between them at render time.
 
 There is no formalized model class within cricket.   The model data is simply a PHP array that gets based into the template from the Page/Component when its time to render.
