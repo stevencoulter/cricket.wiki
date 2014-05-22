@@ -55,6 +55,13 @@ A page or component can request a file system path, or Url to a specific static 
 Creative use of the resource search path allows you do share resources at the page level using a common base page class.   This also allows resource overriding by subclassing a component and then placing a different version of the resource within the subclasses resource folder. 
 
 ### Entry Point and URL Dispatching
+Unlike most PHP applications, cricket applications have a single fixed entry point (per module).  This entry point defines the "context root" of your application and dispatches to the appropriate class using the "path info" portion of the Url.
+
+> Here is an example.  Please note that its common in Cricket to use something like mod_rewrite to hide the PHP extension from the user.   For clarity I will show the .php here.
+
+> http://www.mysite.com/page.php/home     (http://www.mysite.com/app/page/home with mod_rewrite)
+
+
 
 auto include
 
