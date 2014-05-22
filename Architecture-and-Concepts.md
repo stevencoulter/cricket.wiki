@@ -17,3 +17,8 @@ A component is an object that is a child of a page, or another component. A comp
 Cricket follows a typical lightweight MVC pattern.  Pages and Component classes (the Controllers), prepare the data to be rendered (the Model), and hand it off to its template (The View).   There is typically a one-to-one mapping between the a Page/Component and its template, but a Page/Component could have zero or more templates and can dynamically choose between them at render time.
 
 There is no formalized model class within cricket.   The model data is simply a PHP array that gets based into the template from the Page/Component when its time to render.
+
+## State Management
+Since Cricket is a PHP application
+
+
