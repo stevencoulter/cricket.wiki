@@ -1,1 +1,5 @@
-test
+Cricket has an interesting history for a web application framework.   It began in Python as a layer on top of the Django frame.   Initially, the primary purpose was it make it easier to create stateful,  independently updating components (or sub views, if you will) on a web page.   By making these components (and pages) stateful, I could dispense with all of the crazy session management and state passing between the client and server.
+
+Taking the lessons learned from the Python implementation, Cricket was reimplemented in Java to support a new Java based web application project.   It proved so useful that when some large PHP projects came along, Cricket was ported, literally, line by line from Java to PHP.   This turned out to be a surprisingly easy transition with very few semantic changes.
+
+Cricket has continued to mature in PHP with little back porting to Java or Python.   Having said that, if the demand is there, it would be interesting to bring those platforms up to spec with the latest PHP version so that we could have an API compatible version of the same framework in three languages.
