@@ -1,3 +1,5 @@
+The information below is not meant to be exhaustive documentation on each of these topics.  Please consult the other pages in this WIKI for more details
+
 ### Classes
 There are four primary classes that make up a Cricket application:
 
@@ -18,6 +20,9 @@ Cricket follows a typical lightweight MVC pattern.  Pages and Component classes 
 
 There is no formalized model class within cricket.   The model data is simply a PHP array that gets based into the template from the Page/Component when its time to render.
 
+### Action Methods
+Most cricket applications load a page and then allows to user to perform operations on that page which may update one or more of its components.    These operations are called "actions".  An action is a special method in your Page or Component subclass that can be called directly from a user interaction.  For example, the user might click a button which would invoke an action method on its component.  That component could update its data, then invalidate itself (force it self to be re-rendered), and / or broadcast and event that the page, or other components might be interested in.
+
 ### State Management
 By default, when a URL is loaded, a new Page instance is created and stored with a new instance-id.  When cricket generates a URL that references an action method on that page (or one of its child components), the instance-id of that class is embedded in the URL.  On subsequent requests where the URL contains the instance-id, the pre-existing Page and child components will be reloaded, operated on and re-saved.   This allows all of your state data to be stored in your Page and Component subclass instance variables.  This is a key concept in Cricket.
 
@@ -31,7 +36,10 @@ Pages also have other storage options, such as STATELESS (never save the page), 
 
 While Cricket does not use the PHP $_SESSION for storage, it does start the start the session (except for STATELESS pages), using cookie settings that you can define in your application.   We are planning the remove this session dependency in the future, although your app is free to continue to start the session if needed.
 
-### Templates and Resources
+### Templates and Static Resources
+Rather than introduce something new to learn, Cricket uses PHP itself for the its template language (although we may introduce pluggable template systems in Future versions.)
+
+Templates are standard PHP files that receive the data to render from its owning Page or Component instance.  In addition to receiving the data to render, templates also receive a $cricket proxy object that provides utilities and access methods for common template tasks.  For example, its important that templates never construct their own internal Urls.  You would ask the $cricket object to create urls to other pages, static resources (images, js, css), and to create urls to invoke action methods (ajax) on the page and component instances.
 
 
 
