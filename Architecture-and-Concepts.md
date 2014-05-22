@@ -65,9 +65,10 @@ Unlike most PHP applications, cricket applications have a single fixed entry poi
 > http://www.mysite.com/page.php/some/other/path/to/contacts<br/>
 > This Url maps to the fully qualified class name of app\pages\some\other\page\to\PageContacts
 
+The reason for the app\pages namespace prefix and the class naming convention (contacts -> PageContacts) is largely for security.  We don't want to make it possible to someone to just invoke any class on the include_path by naming it in the Url.   This default mapping behavior can be modified at the Application or Module level if desired.
 
+### Auto Loading
+Cricket has its own auto loader but should play well with others.  It simply does a literal translation from namespace to file system path and does an include_once on that file.   It ensures that if the file doesn't exist in the include_path or doesn't contain the desired class, that no side effects occur and the next loader in the chain gets a chance to try.
 
+The PSR-0 and PSR-4 standards were recently evaluated for Cricket and the jury is still out.   
 
-auto include
-
-default page / url mapping
