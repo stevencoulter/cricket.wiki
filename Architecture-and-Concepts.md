@@ -31,13 +31,10 @@ Pages also have other storage options, such as STATELESS (never save the page), 
 
 While Cricket does not use the PHP $_SESSION for storage, it does start the start the session (except for STATELESS pages), using cookie settings that you can define in your application.   We are planning the remove this session dependency in the future, although your app is free to continue to start the session if needed.
 
+### Templates and Resources
 
 
-(sessions)
 
-TODO
-
-templating
 
 entry points
 
