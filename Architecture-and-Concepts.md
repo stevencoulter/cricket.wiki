@@ -61,6 +61,10 @@ Unlike most PHP applications, cricket applications have a single fixed entry poi
 
 > http://www.mysite.com/page.php/home<br/>
 > Using default conventions, this Url maps to the PageHome class in the app\pages namespace
+>
+> http://www.mysite.com/page.php/some/other/path/to/contacts<br/>
+> This Url maps to the fully qualified class name of app\pages\some\other\page\to\PageContacts
+
 
 
 
