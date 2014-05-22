@@ -1,4 +1,4 @@
-## Classes
+### Classes
 There are four primary classes that make up a Cricket application:
 
 **Application**<br/>
@@ -13,13 +13,27 @@ A page class represents a web page that can be addressed uniquely with a specifi
 **Component**<br/>
 A component is an object that is a child of a page, or another component. A component (or page) indicates where its child components should render within its own template, but is otherwise insulated from the rendering and behavior its its children.
 
-## Content Rendering and MVC
+### Content Rendering and MVC
 Cricket follows a typical lightweight MVC pattern.  Pages and Component classes (the Controllers), prepare the data to be rendered (the Model), and hand it off to its template (The View).   There is typically a one-to-one mapping between the a Page/Component and its template, but a Page/Component could have zero or more templates and can dynamically choose between them at render time.
 
 There is no formalized model class within cricket.   The model data is simply a PHP array that gets based into the template from the Page/Component when its time to render.
 
-## State Management
-Since Cricket is a PHP application
+### State Management
+By default, when a URL is loaded, a new Page instance is created and stored with a new instance-id.  When cricket generates a URL that references an action method on that page (or one of its child components), the instance-id of that class is embedded in the URL.  On subsequent requests where the URL contains the instance-id, the pre-existing Page and child components will be reloaded, operated on and re-saved.   This allows all of your state data to be stored in your Page and Component subclass instance variables.
+
+In most Cricket applications, the URLs that contain the instance-id are only used for AJAX based actions and those URLs are never visible to the user.   The user only sees the top level URL without the instance-id.
+
+Old page instance data is aged out as defined by your application settings.
+
+Pages and Components are not stored in the PHP $_SESSION.  Cricket has its own pluggable backing store system that defaults to the file system.  Alternate implementations that use MySQL, MongoDB, and Memcache are forthcoming.
+
+Pages also have other storage options, such as STATELESS (never save the page), and PRESERVED, which, after it creates the first instance (for your session), only that instance is used until you close your browser.
+
+While Cricket does not use the PHP $_SESSION for storage, it does start the start the session (except for STATELESS pages), using cookie settings that you can define in your application.   We are planning the remove this session dependency in the future, although your app is free to continue to start the session if needed.
+
+
+
+(sessions)
 
 TODO
 
@@ -30,5 +44,4 @@ entry points
 auto include
 
 default page / url mapping
-
 
