@@ -1,3 +1,4 @@
+## Classes
 There are four primary classes that make up a Cricket application:
 
 **Application**<br/>
