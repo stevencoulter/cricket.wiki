@@ -1,3 +1,6 @@
+
+
+
 Cricket is a newly open sourced, yet very rich and mature PHP web application framework.
 
 Cricket's architecture is as old as GUI computing.  It is very similar to classic desktop GUI window and view hierarchies where the web page is analogous to the GUI's Window and component objects are analogous to "sub views" of the window.   
