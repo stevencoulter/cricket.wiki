@@ -21,4 +21,14 @@ There is no formalized model class within cricket.   The model data is simply a 
 ## State Management
 Since Cricket is a PHP application
 
+TODO
+
+templating
+
+entry points
+
+auto include
+
+default page / url mapping
+
 
