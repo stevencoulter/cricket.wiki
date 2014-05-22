@@ -1,4 +1,3 @@
-[Status](https://github.com/bhubauer/cricket/wiki/Project-Status)
 
 Cricket is a newly open sourced, yet very rich and mature PHP web application framework.
 
