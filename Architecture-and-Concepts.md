@@ -5,16 +5,16 @@ The information below is not meant to be exhaustive documentation on each of the
 ### Classes
 There are four primary classes that make up a Cricket application:
 
-**Application**<br/>
+**[[Application]]**<br/>
 Provides global configuration
 
-**Module**<br/>
+**[[Module]]**<br/>
 A collection of pages and components that define a specific functional unit that might be shared between multiple applications.   A module does not need to be bundled with the application and can live anywhere accessible on the PHP include_path.   In the absence of an explicitly defined module, the there is a default module that delegates to the main Application.
 
-**Page**<br/>
+**[[Page]]**<br/>
 A page class represents a web page that can be addressed uniquely with a specific url. You will define Page subclasses to handle each type of page in your application. Url to page class mapping has a flexible default automatic convention, but the Module class can modify that mapping in any way it chooses.  Does not necessarily need to be bundled within the module or application as long as it lives anywhere on the PHP include_path.
 
-**Component**<br/>
+**[[Component]]**<br/>
 A component is an object that is a child of a page, or another component.  You will define Component subclasses to handle each type of independent content or functional area.  A component (or page) indicates where its child components should render within its own template, but is otherwise insulated from the rendering and behavior its its children.
 
 ### Content Rendering and MVC
@@ -22,7 +22,7 @@ Cricket follows a typical lightweight MVC pattern.  Pages and Component classes 
 
 There is no formalized model class within cricket.   The model data is simply a PHP array that gets based into the template from the Page/Component when its time to render.
 
-### Action Methods
+### [[Action Methods]]
 Most cricket applications load a page and then allows to user to perform operations on that page which may update one or more of its components.    These operations are called "actions".  An action is a special method in your Page or Component subclass that can be called directly from a user interaction.  For example, the user might click a button which would invoke an action method on its component.  That component could update its data, then invalidate itself (force it self to be re-rendered), and / or broadcast and event that the page, or other components might be interested in.
 
 ### State Management
