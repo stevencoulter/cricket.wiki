@@ -1,0 +1,1 @@
+As Bill explains, "A page class represents a web page that can be addressed uniquely with a specific url.".
