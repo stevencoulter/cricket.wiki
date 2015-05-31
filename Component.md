@@ -98,9 +98,17 @@ A component's invalidate() method causes it to be re-rendered through AJAX durin
 ```php
 <?php
 
-    public function action_save() {
-        /* Do something */
-        $this->invalidate();
+use cricket\core\Component;
+
+class MyComponent extends Component {
+    $this->count = 0;
+
+    public function render() {
+        $count = $this->count;
+        $this->renderFunction(function($cricket,$template) use ($count) {
+            echo "<b>Count:</b>{$count}";
+        });
     }
+}
 ```
 #Communication
