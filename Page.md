@@ -18,7 +18,7 @@ class MyPage extends Page {
 }
 ```
 
-along with the following base template, let's call it Base.php
+As all pages in an application will likely follow the same theme, we will construct the following base template, let's call it _BasePage.php
 
 ```html
 <html>
@@ -29,4 +29,15 @@ along with the following base template, let's call it Base.php
         <? $tpl->block('content') ?>
     </body>
 </html>
+```
+
+Now, MyPage's template can created as as extension of the base template.
+
+```php
+<?php
+
+$tpl->extend('templates/_BasePage.php');
+$tpl->block_start('content');
+/* MyPage's Content */
+$tpl->block_stop('content');
 ```
