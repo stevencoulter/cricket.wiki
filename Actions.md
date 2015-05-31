@@ -10,6 +10,12 @@ In a cricket template, use the CricketContext's call method with a parameter of 
 <button onclick="<?= $cricket->call('save') ?>">Save</button>
 ```
 
+Actions can also be used as hypertext references by using call_href.
+
+```html
+<a href="<?= $cricket->call_href('save') ?>">Save</a>
+```
+
 In your [[Component]] class, create an action method, with your action's name prefixed by 'action_'.
 
 ```php
