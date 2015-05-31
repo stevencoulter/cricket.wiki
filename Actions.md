@@ -42,7 +42,7 @@ call and call_href are synchronous calls, meaning that one action must be comple
 <button onclick="<?= $cricket->call_async('save') ?>">Save</button>
 ```
 
-## Data Passing
+## Passing PHP Data
 
 Actions can also be used to pass data to the component.  This is accomplished by passing a second argument to call, an array of the data.
 
@@ -70,6 +70,19 @@ class MyComponent extends Component {
 
 Alternatively, the getParams() method will return an associative array of all data passed to the action method.
 
+## Passing Javascript Data
+
+Behind the scenes, call translates PHP to JavaScript.
+
+```html
+<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0)) ?>">Save</button>
+```
+
+translates to
+
+```html
+<button onclick="cricket_ajax('<?= $cricket->component->getActionUrl('save') ?>',{'id':1,'type':0});">Save</button>
+```
 ## Indicators
 
 Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
