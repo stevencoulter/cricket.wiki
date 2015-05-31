@@ -22,16 +22,31 @@ class MyComponent extends Component {
 }
 ```
 
-A template for this component could look something like
+A template for this component would then look something like
 
 ```html
 <h2><?= $title ?></h2>
 <p><?= $description ?></p>
 ```
 
-The user would then see
+## Closure Rendering
 
-```
-<h2>Some Title</h2>
-<p>Some Description</p>
+Using anonymous functions, or closures, is useful when there is very little for a component to display and a separate file to house the template is overkill.  The renderFunction method is used for this.
+
+```php
+<?php
+
+use cricket\core\Component;
+
+class MyComponent extends Component {
+
+    public function render() {
+        $title = 'Some Title';
+        $description = 'Some Description';
+
+        $this->renderFunction(function($cricket, $template) use ($title, $description) {
+            echo "<h2>{$title}</h2><p>{$description}</p>";
+        });
+    }
+}
 ```
