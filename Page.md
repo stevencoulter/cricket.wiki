@@ -118,7 +118,7 @@ First, we let the [[Application]] control what pages are accessible through the 
     }
 ```
 
-To force the population of the menu variables throughout all pages, we will create a BasePage class that will override the renderTemplate method and that all other pages will extend from.
+To force the population of the menu variables throughout all pages, we will create a BasePage class that will override the renderTemplate method to force in the variables necessary for the menu.  All other pages will need to be adjusted to extend BasePage.
 
 ```php
 <?php
