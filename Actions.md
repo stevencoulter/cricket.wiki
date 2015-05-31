@@ -25,3 +25,11 @@ class MyComponent extends Component {
 ```
 
 Clicking on the 'Save' button will now execute the code in MyComponent's action_save() method.
+
+## Passing Data
+
+Actions can also be used to pass data to the component.  This is accomplished by passing a second argument to call, an array of the data.
+
+```html
+<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0)) ?>">Save</button>
+```
