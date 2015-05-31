@@ -1,1 +1,1 @@
-As Bill explains, "A page class represents a web page that can be addressed uniquely with a specific url.".  Although a Page is capable of receiving messages, processing action requests
+As Bill explains, "A page class represents a web page that can be addressed uniquely with a specific URL.".  Although a Page is capable of receiving messages, processing action requests, and more, I prefer to think of pages primarily as _collections of components_. 
