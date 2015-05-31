@@ -90,3 +90,9 @@ class MyComponent extends Component {
     }
 }
 ```
+
+#Updating
+
+A component's invalidate() method causes it to be re-rendered through AJAX during the next update.  This is useful when user interaction, perhaps through [[actions]], causes the component's content to change.
+
+#Communication
