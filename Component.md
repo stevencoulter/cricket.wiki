@@ -125,13 +125,12 @@ The following template is used.
 
 #Communication
 
-Following the object-oriented paradigm, components are capable of sending messages to and receiving messages from other components  (see the [[messaging]] system for a more detailed description).  Messaging is useful when an action performed on one component modifies data displayed by another component.
+Following the object-oriented paradigm, components are capable of sending messages to and receiving messages from other components  (see the [[messaging]] system for a more detailed description).  Messaging is useful when an action performed on one component modifies data displayed by another component.  For a simple example, we can split the counter into two components, one that updates and maintains the count, and another that displays it.
 
 ```php
 <?php
 
 use cricket\core\Component;
-use cricket\core\Container;
 
 class MyCountUpdater extends Component {
     const MESSAGE_COUNT_UPDATED = 'MyCountUpdater.message_count_updated';
@@ -149,6 +148,13 @@ class MyCountUpdater extends Component {
         });
     }
 }
+```
+
+```php
+<?php
+
+use cricket\core\Component;
+use cricket\core\Container;
 
 class MyCountDisplay extends Component {
 
