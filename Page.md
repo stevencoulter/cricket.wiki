@@ -8,3 +8,4 @@ use cricket\core\Page;
 class MyPage extends Page {
 
 }
+```
