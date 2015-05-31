@@ -79,10 +79,10 @@ $tpl->block_start('content');
 
     <div class='row'>
         <div class='col-md-6'>
-            <?= $cricket->component('left_component');
+            <?= $cricket->component('left_component'); ?>
         </div>
         <div class='col-md-6'>
-            <?= $cricket->component('right_component');
+            <?= $cricket->component('right_component'); ?>
         </div>
     </div>
 
