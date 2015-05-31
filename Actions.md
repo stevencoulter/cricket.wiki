@@ -8,6 +8,8 @@ In a cricket template, use the CricketContext's call method with a parameter of 
 <button onclick="<?= $cricket->call('save') ?>">Save</button>
 ```
 
+In your [[Component]] class, create an action method, with your action's name prefixed by 'action_'.
+
 ```php
 <?php
 
