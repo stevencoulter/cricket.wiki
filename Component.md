@@ -95,4 +95,12 @@ class MyComponent extends Component {
 
 A component's invalidate() method causes it to be re-rendered through AJAX during the next update.  This is useful when user interaction, perhaps through [[actions]], causes the component's content to change.
 
+```php
+<?php
+
+    public function action_save() {
+        /* Do something */
+        $this->invalidate();
+    }
+```
 #Communication
