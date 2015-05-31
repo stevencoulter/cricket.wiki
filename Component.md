@@ -70,3 +70,23 @@ Templates can also be rendered and saved to a string.  This is a useful feature 
     }
 
 ```
+
+## JSON Rendering
+
+When creating an API, a JSON output is often useful.  This is done by calling renderJSON, which echos the json_encoded version of the array passed to it.
+
+```php
+<?php
+
+use cricket\core\Component;
+
+class MyComponent extends Component {
+
+    public function render() {
+        $this->renderJSON(array(
+            'title' => 'Some Title',
+            'description' => 'Some Description'
+        ));
+    }
+}
+```
