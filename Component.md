@@ -93,7 +93,7 @@ class MyComponent extends Component {
 
 #Updating
 
-A component's invalidate() method causes it to be re-rendered through AJAX during the next update.  This is useful when user interaction, perhaps through [[actions]], causes the component's content to change.
+A component's invalidate() method causes it to be re-rendered through AJAX during the next update.  This is useful when user interaction, perhaps through [[actions]], causes the component's content to change.  The following example shows a simple counter, where each click on the update button will modify the component's state as well as what the user sees on their screen.
 
 ```php
 <?php
@@ -103,12 +103,22 @@ use cricket\core\Component;
 class MyComponent extends Component {
     $this->count = 0;
 
+    public function action_increase_count() {
+        $this->count+=1;
+        $this->invalidate();
+    }
+
     public function render() {
-        $count = $this->count;
-        $this->renderFunction(function($cricket,$template) use ($count) {
-            echo "<b>Count:</b>{$count}";
-        });
+         $this->renderTemplate('templates/_MyComponent.php',array(
+            'count' => $this->count,
+        ));
     }
 }
 ```
+
+```html
+    Count is: <?= $count ?><br>
+    <button onclick="<?= $cricket->call('increase_count') ?>">Increase Count</button>
+```
+
 #Communication
