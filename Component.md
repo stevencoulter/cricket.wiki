@@ -52,3 +52,21 @@ class MyComponent extends Component {
     }
 }
 ```
+
+## String Rendering
+
+Templates can also be rendered and saved to a string.  This is a useful feature when making a print-out or sending an email with an HTML body containing the same layout as your page.
+
+```php
+<?php
+
+    public function sendEmail() {
+        $emailBody = $this->renderTemplateToString('templates/_MyComponent.php',array(
+            'title' => 'Some Title',
+            'description' => 'Some Description'
+        ));
+    
+        ...
+    }
+
+```
