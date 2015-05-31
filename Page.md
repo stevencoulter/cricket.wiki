@@ -37,6 +37,7 @@ Now, MyPage's template can created as as extension of the base template.
 <?php
 
 $tpl->extend('templates/_BasePage.php');
+
 $tpl->block_start('content');
 /* MyPage's Content */
 $tpl->block_stop('content');
@@ -63,4 +64,29 @@ class MyPage extends Page {
         ));
     }
 }
+```
+
+MyPage's template file can then place the components by referencing their IDs.
+
+```php
+<?php
+
+$tpl->extend('templates/_BasePage.php');
+
+$tpl->block_start('content');
+
+?>
+
+    <div class='row'>
+        <div class='col-md-6'>
+            <?= $cricket->component('left_component');
+        </div>
+        <div class='col-md-6'>
+            <?= $cricket->component('right_component');
+        </div>
+    </div>
+
+<?php
+
+$tpl->block_stop('content');
 ```
