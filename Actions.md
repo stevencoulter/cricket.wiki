@@ -51,3 +51,5 @@ class MyComponent extends Component {
     ....
 }
 ```
+
+Alternatively, the getParams() method will return an associative array of all data passed to the action method.
