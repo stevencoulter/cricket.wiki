@@ -33,3 +33,21 @@ Actions can also be used to pass data to the component.  This is accomplished by
 ```html
 <button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0)) ?>">Save</button>
 ```
+
+These data are then sent through POST and can be recovered in the action method by using getParameter.
+
+```php
+<?php
+
+use cricket\core\Component;
+
+class MyComponent extends Component {
+    
+    public function action_save() {
+        $id = $this->getParameter('id');
+        $type = $this->getParameter('type');
+        /* Do Something */
+    }
+    ....
+}
+```
