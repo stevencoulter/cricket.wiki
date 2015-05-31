@@ -18,7 +18,7 @@ class MyPage extends Page {
 }
 ```
 
-along with the following template
+along with the following base template, let's call it Base.php
 
 ```html
 <html>
@@ -26,7 +26,7 @@ along with the following template
         ...
     </head>
     <body>
-        ...
+        <? $tpl->block('content') ?>
     </body>
 </html>
 ```
