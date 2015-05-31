@@ -60,5 +60,5 @@ Cricket contains a built in call for creating an indicator, the indicator() meth
 
 ```html
 <button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0),'my_indicator') ?>">Save</button>
-<? $cricket->indicator('my_indicator'); ?>
+<?= $cricket->indicator('my_indicator'); ?>
 ```
