@@ -129,7 +129,9 @@ use cricket\core\Application;
 class BasePage extends Page {
 
     public function renderTemplate($inTemplatePath,$inParams = array()) {
-        $pages = Application::getInstance()->getMenuPages();
+        $inParams['menu_pages'] = Application::getInstance()->getMenuPages();
+        $inParams['current_page'] = $this->getPageClassName();
+        parent::renderTemplate($inTemplatePath,$inParams);
     }
 }
 ```
