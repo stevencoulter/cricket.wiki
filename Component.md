@@ -116,9 +116,55 @@ class MyComponent extends Component {
 }
 ```
 
+The following template is used.
+
 ```html
     Count is: <?= $count ?><br>
     <button onclick="<?= $cricket->call('increase_count') ?>">Increase Count</button>
 ```
 
 #Communication
+
+Following the object-oriented paradigm, components are capable of sending messages to and receiving messages from other components  (see the [[messaging]] system for a more detailed description).  Messaging is useful when an action performed on one component modifies data displayed by another component.
+
+```php
+<?php
+
+use cricket\core\Component;
+use cricket\core\Container;
+
+class MyCountUpdater extends Component {
+    const MESSAGE_COUNT_UPDATED = 'MyCountUpdater.message_count_updated';
+
+    $this->count = 0;
+
+    public function action_increase_count() {
+        $this->count+=1;
+        $this->broadcastMessage(MyCountUpdater::MESSAGE_COUNT_UPDATED, $this->count);
+    }
+
+    public function render() {
+        $this->renderFunction(function($cricket, $template) {
+            echo "<button onclick='{$cricket->call('increase_count')}'>Increase Count</button>";
+        });
+    }
+}
+
+class MyCountDisplay extends Component {
+
+    public function receiveMessage($inMessage, $inData, Container $inSender) {
+        switch($inMessage) {
+            case MyCountUpdater::MESSAGE_COUNT_UPDATED:
+                $this->_count = $inData;
+                $this->invalidate();
+        }
+    }
+
+    public function render() {
+        $count = $this->_count;
+        $this->renderFunction(function($cricket, $template) use ($count){
+            echo "Count is: {$count}<br>";
+        });
+    }
+}
+```
