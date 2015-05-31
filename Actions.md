@@ -34,6 +34,14 @@ class MyComponent extends Component {
 
 Clicking on the 'Save' button will now execute the code in MyComponent's action_save() method.
 
+## Asynchronous actions
+
+call and call_href are synchronous calls, meaning that one action must be completed before the next one can be started.  By removing session dependence, actions can be called asynchronously using call_async.  You must ensure that your action method does not rely on any state data.
+
+```html
+<button onclick="<?= $cricket->call_async('save') ?>">Save</button>
+```
+
 ## Data Passing
 
 Actions can also be used to pass data to the component.  This is accomplished by passing a second argument to call, an array of the data.
