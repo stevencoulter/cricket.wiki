@@ -1,4 +1,4 @@
-An _action_ request is the facility that directs a user action to a specific component on a specific page.
+An _action_ request is the facility that directs a user action to a method on the component or page that is rendering the template.
 
-> &gt;button onclick="">Click Here</button>
+> &lt;button onclick="<?= $cricket->call('save') ?>"&gt;Save&lt;/button&gt;
 
