@@ -90,7 +90,7 @@ Behind the scenes, call translates PHP to JavaScript.  Passing JavaScript data i
 cricket_ajax(action_url,data,indicator);
 ```
 
-In order to pass JavaScript data, you must write the the call yourself.  The action's url is provided by the CricketContext object.  In our example above, this would translate to
+In order to pass JavaScript data, you must write the the call yourself.  The action's url is provided through the CricketContext object.  In our example above, this would translate to
 
 ```html
 <button onclick="cricket_ajax('<?= $cricket->component->getActionUrl('save') ?>',{'id':1,'type':0})">Save</button>
