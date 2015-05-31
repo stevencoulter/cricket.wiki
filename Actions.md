@@ -74,15 +74,10 @@ Alternatively, the getParams() method will return an associative array of all da
 
 Behind the scenes, call translates PHP to JavaScript.
 
-```html
-<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0)) ?>">Save</button>
+```JavaScript
+cricket_ajax(action_url,data,indicator);
 ```
 
-translates to
-
-```html
-<button onclick="cricket_ajax('<?= $cricket->component->getActionUrl('save') ?>',{'id':1,'type':0});">Save</button>
-```
 ## Indicators
 
 Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
