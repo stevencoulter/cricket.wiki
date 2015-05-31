@@ -72,9 +72,9 @@ Alternatively, the getParams() method will return an associative array of all da
 
 ## Passing Javascript Data
 
-Behind the scenes, call translates PHP to JavaScript.
+Behind the scenes, call translates PHP to JavaScript.  Passing JavaScript data is nice when you want to pull the value of some user modifiable input and pass it along to the component.  The cricket_ajax JavaScript looks as follows 
 
-```JavaScript
+```javascript
 cricket_ajax(action_url,data,indicator);
 ```
 
