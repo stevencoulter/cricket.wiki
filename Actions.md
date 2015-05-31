@@ -23,4 +23,5 @@ class MyComponent extends Component {
     ....
 }
 ```
+
 Clicking on the 'Save' button will now execute the code in MyComponent's action_save() method.
