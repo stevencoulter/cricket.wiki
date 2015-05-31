@@ -2,7 +2,7 @@ Actions are how user interaction maps to a particular method on the [[Component]
 
 [[_TOC_]]
 
-## Basic actions
+# Basic actions
 
 In a cricket template, use the CricketContext's call method with a parameter of the action's name.  These are most commonly placed on user-driven events, such as onclick or onchange.
 
@@ -42,6 +42,18 @@ call and call_href are synchronous calls, meaning that one action must be comple
 <button onclick="<?= $cricket->call_async('save') ?>">Save</button>
 ```
 
+# Indicators
+
+Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
+
+```html
+<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0),'my_indicator') ?>">
+    Save
+    <?= $cricket->indicator('my_indicator'); ?>
+</button>
+```
+# Data Passing
+
 ## Passing PHP Data
 
 Actions can also be used to pass data to the component.  This is accomplished by passing a second argument to call, an array of the data.
@@ -69,18 +81,6 @@ class MyComponent extends Component {
 ```
 
 Alternatively, the getParams() method will return an associative array of all data passed to the action method.
-
-## Indicators
-
-Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
-
-```html
-<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0),'my_indicator') ?>">
-    Save
-    <?= $cricket->indicator('my_indicator'); ?>
-</button>
-```
-
 
 ## Passing JavaScript Data
 
