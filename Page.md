@@ -96,3 +96,24 @@ $tpl->block_stop('content');
 ```
 
 # Creating a menu
+
+With several Pages extending from a common base template, it is useful to use the base template to construct and populate a menu bar, listing all of the pages in the application.  Currently this functionality does not have any built-in cricket methods, but they are planned for a future release.
+
+First, we let the [[Application]] control what pages are accessible through the menus, by creating a getMenuPages() method
+
+```php
+<?php
+
+    public function getMenuPages() {
+        return array(
+            array(
+                'class' => 'MyPage',
+                'label' => 'First Page'
+            ),
+            array(
+                'class' => 'MyOtherPage',
+                'label' => 'First Page'
+            )
+        );
+    }
+```
