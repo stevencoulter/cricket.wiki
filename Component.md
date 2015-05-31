@@ -145,7 +145,7 @@ class MyCountUpdater extends Component {
 
     public function render() {
         $this->renderFunction(function($cricket, $template) {
-            echo "<button onclick='{$cricket->call('increase_count')}'>Increase Count</button>";
+            echo "<button onclick=\"{$cricket->call('increase_count')}\">Increase Count</button>";
         });
     }
 }
