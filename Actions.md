@@ -2,7 +2,7 @@ Actions are how user interaction maps to a particular method on the [[Component]
 
 [[_TOC_]]
 
-## Simple actions
+## Basic actions
 
 In a cricket template, use the CricketContext's call method with a parameter of the action's name.  These are most commonly placed on user-driven events, such as onclick or onchange.
 
@@ -28,7 +28,7 @@ class MyComponent extends Component {
 
 Clicking on the 'Save' button will now execute the code in MyComponent's action_save() method.
 
-## Passing Data
+## Data Passing
 
 Actions can also be used to pass data to the component.  This is accomplished by passing a second argument to call, an array of the data.
 
