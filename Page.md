@@ -135,3 +135,26 @@ class BasePage extends Page {
     }
 }
 ```
+
+Now, each page will have menu_pages and current_page entered into their template, and these variables can be used in the base template's menu.
+
+```html
+<html>
+    <head>
+        ...
+    </head>
+    <body>
+        ...
+        <ul>
+            <? foreach ($menu_pages as $page): ?>
+                <? $c = ($page['class'] = $current_page) ? "active" : ""; ?> 
+                <li class="<?= $c ?>">
+                    <?= $page['label'] ?>
+                </li>        
+            <? endforeach; ?>
+        </ul>
+
+        <? $tpl->block('content') ?>
+    </body>
+</html>
+```
