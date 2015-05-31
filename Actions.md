@@ -70,14 +70,6 @@ class MyComponent extends Component {
 
 Alternatively, the getParams() method will return an associative array of all data passed to the action method.
 
-## Passing Javascript Data
-
-Behind the scenes, call translates PHP to JavaScript.  Passing JavaScript data is nice when you want to pull the value of some user modifiable input and pass it along to the component.  The cricket_ajax JavaScript looks as follows 
-
-```javascript
-cricket_ajax(action_url,data,indicator);
-```
-
 ## Indicators
 
 Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
@@ -87,4 +79,19 @@ Cricket contains a built in call for creating an indicator, the indicator() meth
     Save
     <?= $cricket->indicator('my_indicator'); ?>
 </button>
+```
+
+
+## Passing JavaScript Data
+
+Behind the scenes, call translates PHP to JavaScript.  Passing JavaScript data is nice when you want to pull the value of some user modifiable input and pass it along to the component.  The cricket_ajax JavaScript looks as follows 
+
+```javascript
+cricket_ajax(action_url,data,indicator);
+```
+
+In order to pass JavaScript data, you must write the the call yourself.  The action_url is provided by the CricketContext object.  In our example above, this would translate to
+
+```html
+<button onclick="cricket_ajax('<?= $cricket->component->getActionUrl('save') ?>',{'id':1,'type':0})">Save</button>
 ```
