@@ -1,6 +1,6 @@
-[[_TOC_]]
-
 Actions are how user interaction maps to a particular method on the [[Component]] or [[Page]] that is rendering the template.  Actions are hierarchical, meaning that cricket first checks the component that is rendering the template call, followed by that component's parents, grandparents, etc.  If none of the component hierarchy contains the action method, the page is then checked for the action method.  Actions can also be used to pass data to the component, and come built-in with the ability to display an indicator.
+
+[[_TOC_]]
 
 ## Simple actions
 
