@@ -52,6 +52,7 @@ Cricket contains a built in call for creating an indicator, the indicator() meth
     <?= $cricket->indicator('my_indicator'); ?>
 </button>
 ```
+
 # Data Passing
 
 ## Passing PHP Data
