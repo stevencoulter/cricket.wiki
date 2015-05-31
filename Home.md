@@ -3,7 +3,12 @@
 [[Architecture and Concepts]]<br>
 [[History]]<br>
 
-# Basic Concepts
+# Basic Structures
 [[Page]]<br>
 [[Component]]<br>
+[[Application]]<br>
+[[Module]]<br>
+
+# Basic Concepts
 [[Actions]]<br>
+[[Templating]]<br>
