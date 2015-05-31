@@ -2,7 +2,7 @@ Actions are how user interaction maps to a particular method on the [[Component]
 
 ## Simple actions
 
-In a cricket template, use the CricketContext's call method with a parameter of the action's name.
+In a cricket template, use the CricketContext's call method with a parameter of the action's name.  These are most commonly placed on user-driven events, such as onclick or onchange.
 
 ```html
 <button onclick="<?= $cricket->call('save') ?>">Save</button>
