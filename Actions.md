@@ -59,6 +59,8 @@ Alternatively, the getParams() method will return an associative array of all da
 Cricket contains a built in call for creating an indicator, the indicator() method.  Passing the indicator's name as the third argument to call will automatically start the indicator when the action is initiated and stop the indicator when the action is finished.
 
 ```html
-<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0),'my_indicator') ?>">Save</button>
-<?= $cricket->indicator('my_indicator'); ?>
+<button onclick="<?= $cricket->call('save', array('id'=>1, 'type'=>0),'my_indicator') ?>">
+    Save
+    <?= $cricket->indicator('my_indicator'); ?>
+</button>
 ```
