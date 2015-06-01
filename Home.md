@@ -4,6 +4,7 @@
 [[History]]<br>
 
 # Basic Structures
+[[Container]]<br>
 [[Page]]<br>
 [[Component]]<br>
 [[Application]]<br>
