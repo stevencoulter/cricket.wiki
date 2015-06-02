@@ -58,6 +58,8 @@ Without appending a preceding / to a the first argument provided to renderTempla
             _MyPage.php
     MyPage.php
 
+Now, suppose that MyPage extends a common BasePage.  If the _MyPage.php template is not found in MyPage's resource folder, the resources folder of it's parent class, BasePage is then checked.
+
 ```php
 <?php
 
@@ -65,3 +67,12 @@ class MyPage extends BasePage {
     ...
 }
 ```
+If the file is found in BasePage's resource folder, it is then rendered.
+
+    BasePage/
+        templates/
+            _MyPage.php
+    MyPage/
+        templates/
+    BasePage.php
+    MyPage.php
