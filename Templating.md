@@ -74,5 +74,6 @@ If the file is found in BasePage's resource folder, it is then rendered.
             _MyPage.php
     MyPage/
         templates/
+            <empty>
     BasePage.php
     MyPage.php
