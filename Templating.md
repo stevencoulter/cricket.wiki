@@ -51,12 +51,7 @@ If your template variable is iterative, it is common practice to use PHP's alter
 
 ## Locality
 
-`
-MyPage/
-
-   templates/
-
-       _MyPage.php
-
-MyPage.php
-`
+{{{{{{ blue-modern
+  alice->bob: Test
+  bob->alice: Test response
+}}}}}}
