@@ -14,7 +14,7 @@ use cricket\core\Page;
 class MyPage extends Page {
 
     public function render() {
-        $this->renderTemplate('templates/_MyComponent.php',array(
+        $this->renderTemplate('templates/_MyPage.php',array(
             'title' => 'Some Title',
             'description' => 'Some Description'
         ));
