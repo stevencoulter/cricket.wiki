@@ -49,3 +49,6 @@ If your template variable is iterative, it is common practice to use PHP's alter
 <? endforeach; ?>
 ```
 
+## Locality
+
+> x
