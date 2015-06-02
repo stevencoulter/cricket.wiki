@@ -4,6 +4,8 @@
 
 # Basic Concepts
 
+## renderTemplate
+
 [[Page]]s and [[Component]]s are abstract classes which are required to implement a render() method.  The most common case of this is template rendering.
 
 ```php
@@ -16,15 +18,25 @@ class MyPage extends Page {
     public function render() {
         $this->renderTemplate('templates/_MyPage.php',array(
             'title' => 'Some Title',
-            'description' => 'Some Description'
+            'body' => 'Some Content'
         ));
     }
 }
 ```
 
-A template for this page would then look something like
+renderTemplate takes an associative array of parameters, and the keys of this array become variables that the template can use.
 
 ```html
-<h2><?= $title ?></h2>
-<p><?= $description ?></p>
+<html>
+    <head>
+        <title>
+            <?= $title ?>
+        </title>
+    </head>
+    <body>
+        <p>
+            <?= $body ?>
+        </p>
+    </body>
+</html>
 ```
