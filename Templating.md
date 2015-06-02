@@ -77,3 +77,12 @@ If the file is found in BasePage's resource folder, it is then rendered.
             <empty>
     BasePage.php
     MyPage.php
+
+    BasePage/
+        templates/
+            _MyPage.php
+    MyPage/
+        templates/
+            _MyPage.php
+    BasePage.php
+    MyPage.php
