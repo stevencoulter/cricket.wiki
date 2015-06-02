@@ -88,3 +88,7 @@ If the template file exists in both the MyPage's and BasePage's resources folder
             _MyPage.php
     BasePage.php
     MyPage.php
+
+# Extensions  
+
+# Absolute Paths
