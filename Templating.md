@@ -51,4 +51,7 @@ If your template variable is iterative, it is common practice to use PHP's alter
 
 ## Locality
 
-> x
+> MyPage/
+>    templates/
+>        _MyPage.php
+> MyPage.php
