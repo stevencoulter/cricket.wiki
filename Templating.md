@@ -78,6 +78,8 @@ If the file is found in BasePage's resource folder, it is then rendered.
     BasePage.php
     MyPage.php
 
+If the template file exists in both the MyPage's and BasePage's resources folder, the version in MyPage's folder is used.
+
     BasePage/
         templates/
             _MyPage.php
