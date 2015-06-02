@@ -50,7 +50,9 @@ If your template variable is iterative, it is common practice to use PHP's alter
 ```
 
 ## Locality
-   
+
+Without appending a preceding / to a the first argument provided to renderTemplate(), cricket will first look in the [[Page]]'s resources folder, a folder with the same name and case as the [[Page]]'s class name, but without the PHP extension.  By convention, the pages resource folder usually has a substructure consisting of templates, img, js, and css folders.   
+
     MyPage/
         templates/
             _MyPage.php
