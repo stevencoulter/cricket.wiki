@@ -52,6 +52,6 @@ If your template variable is iterative, it is common practice to use PHP's alter
 ## Locality
 
 > MyPage/<br>
->    templates/
->        _MyPage.php
+>    templates/<br>
+>        _MyPage.php<br>
 > MyPage.php
