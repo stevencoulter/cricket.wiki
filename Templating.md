@@ -58,3 +58,10 @@ Without appending a preceding / to a the first argument provided to renderTempla
             _MyPage.php
     MyPage.php
 
+```php
+<?php
+
+class MyPage extends BasePage {
+    ...
+}
+```
