@@ -4,7 +4,7 @@
 
 # Basic Concepts
 
-## renderTemplate
+## Rendering
 
 [[Page]]s and [[Component]]s are abstract classes which are required to implement a render() method.  The most common case of this is template rendering.
 
@@ -40,3 +40,12 @@ renderTemplate takes an associative array of parameters, and the keys of this ar
     </body>
 </html>
 ```
+
+If your template variable is iterative, it is common practice to use PHP's alternative syntax in the template files
+
+```html
+<? foreach ($things as $thing): ?>
+    <h2><?= $thing ?></h2>
+<? endforeach; ?>
+```
+
