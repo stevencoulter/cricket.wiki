@@ -89,6 +89,8 @@ If the template file exists in both the MyPage's and BasePage's resources folder
     BasePage.php
     MyPage.php
 
+These same rules apply to [[Component]]s.
+
 # Extensions  
 
 # Absolute Paths
