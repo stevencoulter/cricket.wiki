@@ -24,7 +24,14 @@ class MyPage extends Page {
 }
 ```
 
-renderTemplate takes an associative array of parameters, and the keys of this array become variables that the template can use.
+renderTemplate takes an associative array of parameters, and the keys of this array become variables that the template can use.  Templates are commonly stored in the [[Page]]'s local resources folder, a folder with the same name as the [[Page]] class.
+
+    MyPage/
+        templates/
+            _MyPage.php
+    MyPage.php
+
+The template file, usually prefixed with an _, then can make use of the variables passed to it.
 
 ```html
 <html>
@@ -60,11 +67,6 @@ Templates can extend other templates.  This is done
 ## Local Resources
 
 Without appending a preceding / to a the first argument provided to renderTemplate(), cricket will first look in the [[Page]]'s resources folder, a folder with the same name and case as the [[Page]]'s class name, but without the PHP extension.  By convention, the pages resource folder usually has a substructure consisting of templates, img, js, and css folders.   
-
-    MyPage/
-        templates/
-            _MyPage.php
-    MyPage.php
 
 ## Hierarchical Resources
 
