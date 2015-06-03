@@ -49,7 +49,9 @@ If your template variable is iterative, it is common practice to use PHP's alter
 <? endforeach; ?>
 ```
 
-## Locality
+## Resources
+
+# Relative Paths
 
 Without appending a preceding / to a the first argument provided to renderTemplate(), cricket will first look in the [[Page]]'s resources folder, a folder with the same name and case as the [[Page]]'s class name, but without the PHP extension.  By convention, the pages resource folder usually has a substructure consisting of templates, img, js, and css folders.   
 
@@ -57,6 +59,8 @@ Without appending a preceding / to a the first argument provided to renderTempla
         templates/
             _MyPage.php
     MyPage.php
+
+# Locality
 
 Now, suppose that MyPage extends a common BasePage.  If the _MyPage.php template is not found in MyPage's resource folder, the resources folder of it's parent class, BasePage is then checked.
 
