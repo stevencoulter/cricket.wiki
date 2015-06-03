@@ -58,15 +58,10 @@ If your template variable is iterative, it is common practice to use PHP's alter
 
 ## Blocks
 
-Templates are divided into sections called blocks.  These may or may not contain default content.
+Templates can be divided into sections called blocks.  These may or may not contain default content.  If a block is not implemented, the default content will be used.
 
 ```html
-<html>
-    <head>
-        <title>
-            <?= $title ?>
-        </title>
-    </head>
+
     <body>
         <? $tpl->block_start('top') ?>
             <div>
@@ -76,14 +71,20 @@ Templates are divided into sections called blocks.  These may or may not contain
         
         <? $tpl->block('footer') ?>
     </body>
-</html>
+
 ```
 
 ## Extensions  
 
-Templates can extend other templates.  This is done 
+Templates make use of block by extending other templates.  Suppose our example above is the resource _Body.php.  We can extend and implement the footer block.
 
+```html
+<? $tpl->extend_template('templates/_Body.php'); ?>
 
+    <? $tpl->block_start('footer') ?>
+        <p>This is my footer</p>
+    <? $tpl->block_end('footer') ?>
+```
 
 # Resources
 
