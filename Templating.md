@@ -123,7 +123,7 @@ These same rules apply to [[Component]]s.
 
 ## Static Resources
 
-Resources can also be made available to all [[Page]]s and [[Components]] by placing them in a common folder and referencing them with a preceding /.
+Resources can also be made available to all [[Page]]s and [[Component]]s by placing them in a common folder and referencing them with a preceding /.
 
     app/
         pages/
