@@ -123,3 +123,21 @@ These same rules apply to [[Component]]s.
 
 ## Static Resources
 
+Resources can also be made available to all [[Page]]s and [[Components]] by placing them in a common folder and referencing them with a preceding /.
+
+    app/
+        pages/
+            MyPage/
+                templates/
+                    _MyPage.php
+            MyPage.php
+    resources/
+        templates/
+        img/
+            global.jpg
+
+These are used in the template by specifying the path, proceeded with a /
+
+```html
+<img src="<?= $cricket->resource_url('/resources/img/global.img') ?>" />
+```
