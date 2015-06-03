@@ -91,6 +91,12 @@ If the template file exists in both the MyPage's and BasePage's resources folder
 
 These same rules apply to [[Component]]s.
 
+# Resources 
+
+## Static Resources
+
 # Extensions  
+
+## Blocks
 
 # Absolute Paths
