@@ -49,6 +49,12 @@ If your template variable is iterative, it is common practice to use PHP's alter
 <? endforeach; ?>
 ```
 
+## Extensions  
+
+Templates can extend other templates.  This is done 
+
+## Blocks
+
 # Resources
 
 ## Local Resources
@@ -96,9 +102,4 @@ If the template file exists in both the MyPage's and BasePage's resources folder
 These same rules apply to [[Component]]s.
 
 ## Static Resources
-
-
-# Extensions  
-
-## Blocks
 
