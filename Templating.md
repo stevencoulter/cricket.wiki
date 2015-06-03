@@ -56,11 +56,34 @@ If your template variable is iterative, it is common practice to use PHP's alter
 <? endforeach; ?>
 ```
 
+## Blocks
+
+Templates are divided into sections called blocks.  These may or may not contain default content.
+
+```html
+<html>
+    <head>
+        <title>
+            <?= $title ?>
+        </title>
+    </head>
+    <body>
+        <? $tpl->block_start('top') ?>
+            <div>
+                Default Header
+            </div>
+        <? $tpl->block_end('top') ?>
+        
+        <? $tpl->block('footer') ?>
+    </body>
+</html>
+```
+
 ## Extensions  
 
 Templates can extend other templates.  This is done 
 
-## Blocks
+
 
 # Resources
 
