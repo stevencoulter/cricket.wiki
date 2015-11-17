@@ -2,11 +2,11 @@ Modals were originally created by creating a [[ModalComponent]] or a [[DialogCom
 
 [[_TOC_]]
 
-#Standard Modals
+# Instantiating Modals
 
-## Template Rendering
+## Standard Modals
 
-The most common implementation of render is done through templates.  The renderTemplate method requires a template name and optionally an associative array of arguments.  The keys of the array will become the variable names in the template file.  Please refer to the [[Templating]] section to learn about where template files are stored. A component using renderTemplate is shown below.
+First, create the [[Component]] that you wish to render as a modal.
 
 ```php
 <?php
@@ -21,13 +21,12 @@ class MyModalComponent extends Component {
     }
 }
 ```
-
+Next, set up a [[Component]] to launch this modal from an [[Action]].
 
 ```php
 <?php
 
 use cricket\core\Component;
-use cricket\contrib\modal\BSModalLauncher;
 
 class MyModalLauncherComponent extends Component {
 
@@ -41,3 +40,31 @@ class MyModalLauncherComponent extends Component {
     }
 }
 ```
+
+## BootStrap Modals
+
+To use the bootstrap version of the modal, install the trait BSModalLauncher from Contrib.
+
+```php
+<?php
+
+use cricket\core\Component;
+use cricket\contrib\modal\BSModalLauncher;
+
+class MyModalLauncherComponent extends Component {
+    use BSModalLauncher;
+
+    public function action_launch_modal(){
+        $comp = new MyModalComponent('MyModalComponent';  
+        $this->addComponentAsModal("My Modal",500,$comp);
+    }
+    public function renderTemplate() {
+        $this->renderTemplates('templates/_MyModalLauncherComponent.php',array(
+        ));
+    }
+}
+```
+
+# Known Issues
+
+addComponentAsModal cannot currently be called from a [[Page]], they must be called from a [[Component]].
