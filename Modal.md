@@ -21,7 +21,7 @@ class MyModalComponent extends Component {
     }
 }
 ```
-Next, set up a [[Component]] to launch this modal from an [[Action]].
+Next, set up a [[Component]] to launch this modal from [[Actions]].
 
 ```php
 <?php
