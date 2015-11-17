@@ -7,6 +7,7 @@
 [[Container]]<br>
 [[Page]]<br>
 [[Component]]<br>
+[[Modal]]<br>
 [[Application]]<br>
 [[Module]]<br>
 
