@@ -31,7 +31,7 @@ use cricket\core\Component;
 class MyModalLauncherComponent extends Component {
 
     public function action_launch_modal(){
-        $comp = new MyModalComponent('MyModalComponent';  
+        $comp = new MyModalComponent('MyModalComponent');  
         $this->addComponentAsModal("My Modal",500,$comp);
     }
     public function renderTemplate() {
@@ -55,7 +55,7 @@ class MyModalLauncherComponent extends Component {
     use BSModalLauncher;
 
     public function action_launch_modal(){
-        $comp = new MyModalComponent('MyModalComponent';  
+        $comp = new MyModalComponent('MyModalComponent');  
         $this->addComponentAsModal("My Modal",500,$comp);
     }
     public function renderTemplate() {
