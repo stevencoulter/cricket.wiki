@@ -40,6 +40,8 @@ class MyPage extends Page {
 }
 ```
 
+## Synchronous Rendering
+
 In the parent [[Container]]'s template, the [[Static Component]]'s ID is referenced, along with the data to be passed into it.  Additionally needed is a render_id, which is a unique div ID to which the component should render to.  In this case, the [[Component]]'s ID (my_static_component) may be reused since it is possible to have several copies of the [[Static Component]] on the [[Page]].
 
 ```HTML
@@ -47,8 +49,5 @@ In the parent [[Container]]'s template, the [[Static Component]]'s ID is referen
 $cricket->static_component('my_static_component',$this_render_id,$data)
 
 ```
-
-## Synchronous Rendering
-
 
 ## Asynchronous Rendering
