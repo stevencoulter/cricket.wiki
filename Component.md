@@ -4,7 +4,7 @@ Components are the fundamental building blocks of cricket.  They define a self-c
 
 # Installing Components
 
-A component can be installed on a [[Page]] or on other [[Components]]s.  The first argument passed to [[Component]] is it's ID, which will be used to identify the component in the template file of the [[Container]] which it is installed.
+A component can be installed on a [[Page]] or on other [[Component]]s.  The first argument passed to [[Component]] is it's ID, which will be used to identify the component in the template file of the [[Container]] which it is installed.
 
 ```php
 <?php
