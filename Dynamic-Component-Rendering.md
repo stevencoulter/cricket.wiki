@@ -1,5 +1,7 @@
 Dynamic component rendering allows an initial HTTP response to populate a portion of the [[Page]] content, while allowing other portions to load asynchronously afterwards.  This is useful whenever a certain portion of a page takes much longer to load than other parts, for instance a [[Component]] that does an API call or a lengthy database query.   
 
+A word of warning: different browsers limit the amount of AJAX requests that they can simultaneously process.
+
 # Functionality
 
 Dynamic components have two separate use cases.
@@ -67,3 +69,31 @@ class MyPage extends Page {
 }
 ```
 ### Dynamic Installation
+
+To install a [[Component]] _after_ it's parent [[Container]] has already been instantiated, the template can be used to specify both a placeholder div and perform an [[Action]] request.
+
+
+```html
+
+<div id='my_dynamic_component'></div>
+<script>
+  <?= $cricket->call('install_dynamic_component') ?>
+</script>
+
+```
+
+In the parent [[Container]]'s action method, the component can then be installed.
+
+```php
+<?php
+
+use cricket\core\Container;
+
+class MyContainer extends Container {
+
+    protected function action_install_dynamic_component() {
+        $this->addDynamicAjaxComponent('my_dynamic_component',new MyComponent('my_component'));
+    }
+
+}
+```
