@@ -1,3 +1,8 @@
+Dynamic component rendering allows an initial HTTP response to populate a portion of the [[Page]] content, while allowing other portions to load asynchronously afterwards.  This is useful whenever a certain portion of a page takes much longer to load than other parts, for instance a [[Component]] that does an API call or a lengthy database query.   
+
+# Functionality
+
+
 # Installation
 
 ## Standard (Synchronous) Installation
@@ -12,8 +17,8 @@ use cricket\core\Page;
 class MyPage extends Page {
 
     protected function init() {
-        $this->addComponent(new MyLeftComponent('left_component'));
-        $this->addComponent(new MyRightComponent('right_component'));
+        $this->addComponent(new MyComponent('my_component'));
+
     }
 
     public function renderTemplate() {
@@ -21,6 +26,14 @@ class MyPage extends Page {
         ));
     }
 }
+```
+
+The [[Page]]'s template then contains a placeholder for the [[Component]].
+
+```HTML
+
+<? $cricket->component('my_component') ?>
+
 ```
 
 ## Dynamic Installation
