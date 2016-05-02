@@ -11,8 +11,13 @@
 [[Application]]<br>
 [[Module]]<br>
 
+# Advanced Structures
+[[Static Component]]<br>
+
 # Basic Concepts
 [[Actions]]<br>
 [[Templating]]<br>
 [[Messaging]]<br>
-[[Static and Dynamic Components]]<br>
+
+# Advanced Concepts
+[[Dynamic Component Rendering]]<br>
