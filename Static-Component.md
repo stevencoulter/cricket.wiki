@@ -51,3 +51,7 @@ $cricket->static_component('my_static_component',$this_render_id,$data)
 ```
 
 ## Asynchronous Rendering
+
+```
+$this->renderDynamicStaticComponent($inContainerElementID,$inComponentID,$inRenderID,$inRenderData);
+```
