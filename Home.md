@@ -15,3 +15,4 @@
 [[Actions]]<br>
 [[Templating]]<br>
 [[Messaging]]<br>
+[[Static and Dynamic Components]]<br>
