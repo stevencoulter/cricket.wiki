@@ -2,7 +2,7 @@
 
 ## Standard (Synchronous) Installation
 
-A [[Component]] may be installed on any [[Container]]s ([[Page]]s or other [[Component]]s).  The first argument passed to [[Component]] is it's ID, which will be used to identify the component in the template file of the [[Container]] to which it is installed.
+Installing a [[Component]] to a [[Container]]s will load the [[Component]] in a synchronous fashion.  At page load, all [[Component]]s will be instantiated and the initial response will contain the rendered content of all installed [[Component]]s.
 
 ```php
 <?php
@@ -21,31 +21,6 @@ class MyPage extends Page {
         ));
     }
 }
-```
-
-MyPage's template file can then place the components by referencing their IDs.
-
-```php
-<?php
-
-$tpl->extend('templates/_BasePage.php');
-
-$tpl->block_start('content');
-
-?>
-
-    <div class='row'>
-        <div class='col-md-6'>
-            <?= $cricket->component('left_component'); ?>
-        </div>
-        <div class='col-md-6'>
-            <?= $cricket->component('right_component'); ?>
-        </div>
-    </div>
-
-<?php
-
-$tpl->block_stop('content');
 ```
 
 ## Dynamic Installation
