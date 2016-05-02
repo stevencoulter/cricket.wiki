@@ -20,6 +20,35 @@ class MyStaticComponent extends StaticComponent {
 }
 ```
 
+Just as with any other [[Component]], the static component is installed on a [[Container]] using the addComponent method.
+
+```php
+<?php
+
+use cricket\core\Page;
+
+class MyPage extends Page {
+
+    protected function init() {
+        $this->addComponent(new MyStaticComponent('my_static_component'));
+    }
+
+    public function renderTemplate() {
+        $this->renderTemplates('templates/_MyPage.php',array(
+        ));
+    }
+}
+```
+
+In the parent [[Container]]'s template, the [[Static Component]]'s ID is referenced, along with the data to be passed into it.  Additionally needed is a render_id, which is a unique div ID to which the component should render to.  In this case, the [[Component]]'s ID (my_static_component) may be reused since it is possible to have several copies of the [[Static Component]] on the [[Page]].
+
+```HTML
+
+$cricket->static_component('my_static_component',$this_render_id,$data)
+
+```
+
 ## Synchronous Rendering
+
 
 ## Asynchronous Rendering
