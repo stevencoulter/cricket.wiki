@@ -2,6 +2,9 @@ Dynamic component rendering allows an initial HTTP response to populate a portio
 
 # Functionality
 
+Dynamic components have two separate use cases.
+
+Firstly, a dynamic component can be installed on a [[Container]] to offload the rendering of the component to a separate AJAX response.  In this scenario, upon initial [[Page]] load the component first renders an indicator and loading message in it's appropriate template block.  The [[Component]]'s div ID is then placed in the 'update' portion of the [[AjaxResponse]], causing the [[Component]] to invalidate and return a new AJAX response with it's content.
 
 # Installation
 
