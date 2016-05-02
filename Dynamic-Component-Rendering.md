@@ -8,9 +8,9 @@ Firstly, a dynamic component can be installed on a [[Container]] to offload the 
 
 Secondly, a dynamic component can be installed on a [[Container]] _after_ the [[Container]] has been instantiated and rendered.  A script on the [[Container]]'s template can call an [[Action]] which installs and renders the [[Component]].
 
-# Installation
+# Usage
 
-## Standard (Synchronous) Installation
+## Standard (Synchronous) Rendering
 
 Installing a [[Component]] to a [[Container]]s will load the [[Component]] in a synchronous fashion.  At page load, all [[Component]]s will be instantiated and the initial response will contain the rendered content of all installed [[Component]]s.
 
@@ -41,4 +41,29 @@ The [[Page]]'s template then contains a placeholder for the [[Component]].
 
 ```
 
-## Dynamic Installation
+## Dynamic Rendering
+
+### Standard Installation
+
+First, a placeholder div must be available in the parent [[Container]]s template.
+
+```HTML
+
+<div id='my_dynamic_component'></div>
+
+```
+The parent [[Page]] or [[Component]] can then install the dynamic component in it's constructor, specifying the div ID that was specified in the template.  Since any [[Component]] may be rendered dynamically, it is still necessary to specify the [[Component]]'s ID as its first argument.
+
+```php
+<?php
+
+use cricket\core\Page;
+
+class MyPage extends Page {
+
+    protected function init() {
+        $this->addDynamicAjaxComponent('my_dynamic_component',new MyComponent('my_component'));
+    }
+}
+```
+### Dynamic Installation
